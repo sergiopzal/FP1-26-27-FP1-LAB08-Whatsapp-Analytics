@@ -135,10 +135,6 @@ def detecta_dia_mas_activo(mensajes: list[Mensaje]) -> tuple[date, int]|None:
     comun = n_mensajes.most_common(1)
     return comun[0][0], comun[0][1]
     
-    
-
-    recuento_m_usuario = Counter(m_usuario)
-    return recuento_m_usuario
 
 def analiza_palabras_caracteristicas(mensajes: list[Mensaje], usuario: str, n: int = 100) -> list[tuple[str, int]]:
     """
@@ -154,5 +150,21 @@ def analiza_palabras_caracteristicas(mensajes: list[Mensaje], usuario: str, n: i
     Devuelve:
     list[tuple[str, int]]: Lista de n tuplas (palabra, recuento) ordenadas por recuento descendente.
     """
-    # TODO: Ejercicio 6
-    pass
+    palabras_frec_user = Counter()
+
+    for m in mensajes:
+        aux = []
+        mensaje = m.texto.lower()
+        mensaje = mensaje.split()
+        for palabra in mensaje:
+            if not palabra.isdigit():
+                aux.append(palabra)
+                counter_aux = Counter(aux)
+        if m.usuario == usuario:
+            res = palabras_frec_user + counter_aux
+            palabras_frec_user = res
+        else:
+            res = palabras_frec_user - counter_aux
+            palabras_frec_user = res
+
+    return res.most_common(n)
